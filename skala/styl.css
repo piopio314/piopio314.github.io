@@ -75,6 +75,8 @@ body.gl .szklo { background: none; -webkit-backdrop-filter: none; backdrop-filte
 #rada { margin-top: 14px; font-size: 16px; line-height: 1.4 }
 .rzad { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px }
 #wycieczka { position: relative }
+/* w podróży zostaje sam film: pasy 2,39:1 rysuje silnik, przyciski stoją na dolnym pasie */
+@media (min-width: 900px) and (min-height: 641px) and (min-aspect-ratio: 7/5) { .tour #skocz, .tour #zaproszenie { display: none } .tour #wycieczka { margin-top: 26px } }
 #w-postep { flex-basis: 100%; display: flex; gap: 4px; margin-top: 4px; max-width: 380px }
 #w-postep i { flex: 1; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--tusz) 26%, transparent); overflow: hidden }
 #w-postep i::after { content: ""; display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--tusz) }

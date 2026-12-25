@@ -14,11 +14,16 @@
   function plainLead() { if (!lead.classList.contains('mowi')) return; lead.classList.remove('mowi'); spans = []; const x = EI[st.id]; if (!st.tour && x) lead.textContent = plain(UI.lead(x)); measure() }
   function rhythm() { if (!now || !spans.length || au.src !== urls.get(now.q)) return; const c = DB.n[now.q].c, t = au.currentTime + .06; while (k < spans.length && c[k] <= t) spans[k++].classList.add('juz') }
 
+  /* obwiednia głosu: światło w kadrze lekko oddycha razem z lektorem */
+  const envs = new Map(); let ox = null;
+  async function envelope(q) { if (envs.has(q)) return; envs.set(q, null); try { const [i, o, n] = DB.n[q].p, b = (await pack(i)).slice(o, o + n); ox = ox || new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 22050); const d = (await ox.decodeAudioData(b)).getChannelData(0), w = 441, E = new Float32Array(Math.ceil(d.length / w)); let m = .01; for (let k = 0; k < E.length; k++) { let s = 0; for (let j = k * w; j < Math.min(d.length, k * w + w); j += 3) s += d[j] * d[j]; E[k] = Math.sqrt(s / (w / 3)); m = Math.max(m, E[k]) } envs.set(q, E.map(v => v / m)) } catch { } }
+  SW.hooks.push(dt => { const E = now && envs.get(now.q), v = E && !au.paused ? E[Math.floor(au.currentTime * 50)] || 0 : 0; SW.voice += (v - SW.voice) * (1 - Math.exp(-dt * (v > SW.voice ? 14 : 5))); if (SW.voice < .003) SW.voice = 0 });
+
   /* ---------- odtwarzanie ---------- */
   let fade = 0; function hush(keep) { if (now) { const p = now; now = null; UI.duck && UI.duck(1); clearInterval(fade); const v0 = au.volume; let i = 0; fade = setInterval(() => { au.volume = Math.max(0, v0 * (1 - ++i / 8)); if (i >= 8) { clearInterval(fade); if (!now) au.pause() } }, 30); p.stop && p.stop() } if (!keep) plainLead() }
   function play(q, end) {
-    if (!DB || !DB.n[q]) return false; hush(1); clearInterval(fade); now = { q, end }; const me = now; text(q);
-    url(q).then(u => { if (now !== me) return; au.src = u; au.volume = 1; UI.duck && UI.duck(.32); return st.tour && !st.tour.on ? 0 : au.play() }).catch(e => { if (now !== me) return; hush(); if (e && e.name === 'NotAllowedError') { set(false); invite() } else end && end() }); return true
+    if (!DB || !DB.n[q]) return false; hush(1); clearInterval(fade); now = { q, end }; const me = now; text(q); envelope(q);
+    url(q).then(u => { if (now !== me) return; au.src = u; au.volume = 1; UI.duck && UI.duck(0); return st.tour && !st.tour.on ? 0 : au.play() }).catch(e => { if (now !== me) return; hush(); if (e && e.name === 'NotAllowedError') { set(false); invite() } else end && end() }); return true
   }
   au.addEventListener('ended', () => { const p = now; now = null; UI.duck && UI.duck(1); spans.forEach(s => s.classList.add('juz')); p && p.end && p.end(); ahead() });
   au.addEventListener('error', () => { const p = now; if (!p) return; now = null; UI.duck && UI.duck(1); plainLead(); p.end && p.end() });

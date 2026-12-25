@@ -119,7 +119,7 @@ const UI = SW.ui = {};
       F.e = s => e0 + (lch(r0) - lch(RHO * s + r0)) / Math.LN10; F.m = s => clamp(w0 / (r2 * d) * Math.sinh(RHO * s) / Math.cosh(RHO * s + r0), 0, 1);
       F.left = s => Math.abs(Math.sinh(RHO * (F.S - s)) / r2 * Math.exp(lch(-r1) - lch(RHO * (F.S - s) - r1) - lch(-r1)) * w1 / 10 ** F.e(s))
     }
-    F.d = d; F.T = clamp(1 + .145 * F.S, 1.3, 7.2); return F
+    F.d = d; F.T = clamp(1.15 + .165 * F.S, 1.5, 8); return F
   }
   let cutT = null;
   function fly(p, e, o = {}) {
@@ -133,7 +133,7 @@ const UI = SW.ui = {};
     if (st.fade) { const q = st.fade; q.v += dt * 6 * q.d; if (q.d > 0 && q.v >= 1) { q.jump(); q.d = -1; q.v = 1 } SW.flash = clamp(q.v, 0, 1); SW.fcol = SW.env ? SW.env.bot : [0, 0, 0]; if (q.d < 0 && q.v <= 0) { st.fade = null; SW.flash = 0 } }
     const F = st.fly, eb = cam.e;
     if (F) {
-      F.t += dt * F.rate; const x = Math.min(1, F.t / F.T), s = F.S * x * x * (3 - 2 * x); cam.e = clamp(F.e(s), EMIN - .02, EMAX + .4); cam.yaw = F.y0 * (1 - sm(0, .7, x)); cam.pit = F.p0 * (1 - sm(0, .7, x));
+      F.t += dt * F.rate; const x = Math.min(1, F.t / F.T), s = F.S * x * x * lerp(3 - 2 * x, x * (6 * x * x - 15 * x + 10), .6); cam.e = clamp(F.e(s), EMIN - .02, EMAX + .4); cam.yaw = F.y0 * (1 - sm(0, .7, x)); cam.pit = F.p0 * (1 - sm(0, .7, x));
       if (cam.B) { cam.m = F.m(s); if (F.far && cam.m * F.d / 10 ** cam.e < 2e-5) cam.m = 0; if (F.far && x > .5 && F.left(s) < 4e-5 || x >= 1) { cam.A = cam.B; cam.B = null; cam.m = 0; st.p = F.p } }
       if (x >= 1) { cam.A = F.p.ch; cam.B = null; cam.m = 0; cam.e = F.e1; st.p = F.p; st.fly = null; const n = F.next; if (n) fly(...n); else F.o.end && F.o.end() }
     } else {

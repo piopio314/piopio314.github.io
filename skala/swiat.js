@@ -29,7 +29,7 @@ node({ id: 'heliosfera', in: 'oort', z: 3.6e13, abs: M3.I, cam: { az: 166, el: 1
 node({ id: 'uklad-sloneczny', in: 'heliosfera', z: 1.5e13, abs: M3.I, cam: { az: 196, el: 33, sway: 4 } });
 node({ id: 'planety-wewnetrzne', in: 'uklad-sloneczny', z: 4.56e11, abs: M3.I, cam: () => ({ az: sunAz(V.mul(helio('ziemia'), -1)) + 62, el: 40, sway: 4 }) });
 node({ id: 'ziemia-ksiezyc', in: 'planety-wewnetrzne', z: 7.69e8, abs: M3.I, pos: () => helio('ziemia'), cam: () => ({ az: sunAz(helio('ziemia')) + 58, el: 20, sway: 3 }) });
-node({ id: 'ziemia', in: 'ziemia-ksiezyc', z: 1.2742e7, abs: earthG, cam: { az: ISL.lon + 17, el: ISL.lat * .5 + 7, sway: 2.5 } });
+node({ id: 'ziemia', in: 'ziemia-ksiezyc', z: 1.2742e7, abs: earthG, cam: { az: ISL.lon + 58, el: ISL.lat * .5 + 9, sway: 2.5 } });
 const CHR = { mid: [0, 0, 0], rot: M3.I, c: [0, 0, 0] };
 node({ id: 'wyspa', in: 'ziemia', z: ISL.size * 1.02, fr: 1.02, rot: enu(ISL.lat, ISL.lon), pos: V.mul(ISL.up, REARTH), cam: { az: SEAAZ + 180, el: 47, lo: 12, sway: 3 }, turn: [.35, .9] });
 /* układ przy człowieku: x w prawo ekranu, y w głąb, z w górę */
@@ -104,7 +104,7 @@ const sunOf = n => V.norm(V.sub(relOf(NODES.slonce), relOf(n)));
 const bigA = b => b >= 1 ? 1 : .004 + .996 * (1 - (1 - b) ** 2.6);
 scene({ n: 'wszechswiat', lo: .02, hi: 60, f1: 12, need: () => WEB.need(), draw(c) {
   /* narodziny: promień rośnie jak czynnik skali, a zagęszczenia razem z nim */
-  const b = SW.birth, S = c.s * bigA(b), a = c.a * (b < 1 ? Math.min(1, .10 + .9 * bigA(b) ** 2) : 1), M = M4(M3.rz(.6), S, c.r); if (use(P_cmb, { uC: [...c.r, S * .5], uMg: 1.12, uA: [c.a * sm(.35, 1, b) * (1 - .9 * sm(1, 3.2, c.s)), c.a * (1 - sm(0, .62, b)) ** 2 * 1.5] })) { blend('add'); depth(0, 0); quad4() }
+  const b = SW.birth, S = c.s * bigA(b), a = c.a * (b < 1 ? Math.min(1, .10 + .9 * bigA(b) ** 2) : 1), M = M4(M3.rz(.6 + .4 * Math.sin(SW.t * .016) * (1 - sm(.9, 3, c.s))), S, c.r); if (use(P_cmb, { uC: [...c.r, S * .5], uMg: 1.12, uA: [c.a * sm(.35, 1, b) * (1 - .9 * sm(1, 3.2, c.s)), c.a * (1 - sm(0, .62, b)) ** 2 * 1.5] })) { blend('add'); depth(0, 0); quad4() }
   web(M, { g: b >= 1 ? 1 : bigA(b) ** 1.6, lc: 1, a: a * (1.05 - .4 * sm(2, 14, c.s)), s: .0030 }, LOW ? 1 : .8) } });
 scene({ n: 'wszechswiat', key: 'web2', lo: 3, hi: 9e4, need: () => WEB.need(), draw(c) {
   const vu = cam.vu, L = 1.497e25 / vu, a = (1 - sm(1.3e25, 3.4e25, vu)) * sm(1.2e23, 1.6e24, vu); if (a < .01) return; const M = M4(M3.I, L, relOf(NODES['grupa-lokalna'])), cr = sm(2.5e24, 6e24, vu);
@@ -115,10 +115,10 @@ scene({ n: 'laniakea', lo: .16, hi: 40, need: () => FLOW.need(), draw(c) { if (!
 scene({ n: 'grupa-lokalna', lo: .04, hi: 60, need: () => LGB.need(), draw(c) { if (LGB.ok) points(LGB.b, M4(M3.I, MPC / cam.vu, V.sub(c.r, V.mul(LGC, 1 / cam.vu))), { a: c.a * .34, s: .0052, mx: 8 }) } });
 const GALS = [['andromeda', 1.05, .7, { seed: 0, b: 1.1 }], ['trojkat', 1.05, .8, { b: .35, bs: 1.6 }], ['oblok-magellana', 1.1, 1.1, { irr: 1, b: .22, bs: 1.4, seed: 1 }], ['maly-oblok', 1.1, .9, { irr: 1, b: .18, bs: 1.4, seed: 4 }]];
 scene({ n: 'grupa-lokalna', key: 'galaktyki', lo: .02, hi: 1e5, f1: 10, pre: [P_gm, P_gal], draw(c) {
-  for (const [id, k, b, o] of GALS) { const n = NODES[id], r = relOf(n), s = n.z / cam.vu, d = V.len(V.sub(r, cam.pos)); if (s / d < .0008 || s > 90) continue; const px = s * cam.F / d; const a = sm(1, 12, px) * (1 - sm(12, 40, s)) * (id.includes('oblok') ? sm(.004, .02, NODES['droga-mleczna'].z / cam.vu) : 1); if (px > 3) galaxy(r, s * .5 * k, gOf(n), a * b * 1.35, o); if (px < 24) glow(r, [.95, .88, .8], a * .5 + .25 * (1 - sm(1, 12, px)), 12) }
+  for (const [id, k, b, o] of GALS) { const n = NODES[id], r = relOf(n), s = n.z / cam.vu, d = V.len(V.sub(r, cam.pos)); if (s / d < .0008 || s > 90) continue; const px = s * cam.F / d; const a = sm(1, 12, px) * (1 - sm(12, 40, s)) * (id.includes('oblok') ? sm(.004, .02, NODES['droga-mleczna'].z / cam.vu) : 1); if (px > 3) galaxy(r, s * .5 * k, M3.mm(gOf(n), M3.rz(-.5 * Math.sin(SW.t * .013))), a * b * 1.35, o); if (px < 24) glow(r, [.95, .88, .8], a * .5 + .25 * (1 - sm(1, 12, px)), 12) }
   const n = NODES['droga-mleczna'], s = n.z / cam.vu; if (s < .12) { const r = relOf(n), px = s * cam.F / V.len(V.sub(r, cam.pos)); if (px > 2) galaxy(r, s * .52, gOf(n), 1.35 * sm(1, 9, px) * (1 - sm(.03, .12, s)), {}); glow(r, [.98, .9, .8], .35 * (1 - sm(2, 30, px)), 13) } } });
 scene({ n: 'droga-mleczna', lo: .008, hi: 2500, f1: 25, pre: [P_gm, P_gal], need: () => MWSTARS.need(), draw(c) {
-  const R = c.s * .52, G = gOf(c.node), a = c.a * (1 - sm(9, 60, c.s)); if (a > .004) galaxy(c.r, R, G, a); if (MWSTARS.ok) points(MWSTARS.b, M4(G, R, c.r), { a: c.a * .60 * sm(.05, .5, c.s) * (1 - .6 * sm(30, 900, c.s)), s: .0036 * (1 - .8 * sm(3, 60, c.s)), mx: 9, part: c.s < .3 ? .3 : 1 });
+  const R = c.s * .52, G = M3.mm(gOf(c.node), M3.rz(-.55 * Math.sin(SW.t * .014) * (1 - sm(1.3, 5, c.s)))), a = c.a * (1 - sm(9, 60, c.s)); if (a > .004) galaxy(c.r, R, G, a); if (MWSTARS.ok) points(MWSTARS.b, M4(G, R, c.r), { a: c.a * .60 * sm(.05, .5, c.s) * (1 - .6 * sm(30, 900, c.s)), s: .0036 * (1 - .8 * sm(3, 60, c.s)), mx: 9, part: c.s < .3 ? .3 : 1 });
   const h = SW.fx('ciemna-materia'); if (h > .01 && use(HALO, { uC: [...c.r, c.s * 1.7], uMg: 1, uA: [h * 1.5 * c.a, 0] })) { blend('add'); depth(0, 0); quad4() } } });
 scene({ n: 'sagittarius-a', lo: .004, hi: 9, f0: 6, pre: [P_bh], draw(c) { if (use(P_bh, { uC: [...c.r, c.s * 6.5], uMg: 1, uA: c.a, uG: M3.T(M3.mm(gOf(c.node), M3.rx(.12))) })) { blend('over'); depth(0, 0); quad4() } } });
 scene({ n: 'sasiedztwo', lo: .03, hi: 1e12, f1: 10, need() { if (this.b) return; const L = []; for (const q of NEAR) { const p = V.mul(eqDir(q[2], q[3]), q[4] / 20), P = [[p[0], p[1], 0], p]; L.push({ p: P, c: [.5, .62, 1], a: .30, w: .9 }) } for (const r of [5, 10]) { const P = []; for (let i = 0; i <= 120; i++) P.push([Math.cos(i / 120 * TAU) * r / 20, Math.sin(i / 120 * TAU) * r / 20, 0]); L.push({ p: P, c: [.45, .58, 1], a: .34, w: 1 }) } this.b = lineBuf(L) }, draw(c) {
