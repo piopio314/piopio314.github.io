@@ -1,98 +1,43 @@
-<!DOCTYPE html>
-<html lang="pl">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Piopio314 - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        :root {
-            --primary-color: #6366f1;
-            --background-color: #ffffff;
-            --text-color: #2d3748;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-            background: var(--background-color);
-            color: var(--text-color);
-        }
-
-        header {
-            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
-            color: white;
-            padding: 2rem;
-            text-align: center;
-        }
-
-        main {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-        }
-
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 1rem;
-            padding: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .project-title {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-
-        .project-link {
-            display: inline-block;
-            margin-top: 1rem;
-            padding: 0.5rem 1rem;
-            background: var(--primary-color);
-            color: white;
-            text-decoration: none;
-            border-radius: 0.5rem;
-            transition: background-color 0.3s ease;
-        }
-
-        .project-link:hover {
-            background: #4f46e5;
-        }
-    </style>
+<meta charset="utf-8">
+<title>Piotr Janikowski</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Piotr Janikowski, independent software developer in Spain. Maker of Cellify, an AI agent for Microsoft Excel.">
+<link rel="canonical" href="https://piopio314.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111112" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500&display=swap">
+<style>
+:root { --bg: #f7f7f6; --ink: #1a1a1a; --soft: #4a4b4e; --muted: #696b70; --line: #dededb; color-scheme: light dark }
+@media (prefers-color-scheme: dark) { :root { --bg: #111112; --ink: #ededeb; --soft: #b9bab8; --muted: #93959a; --line: #2c2d30 } }
+* { box-sizing: border-box; margin: 0 }
+body { min-height: 100vh; display: grid; align-content: center; background: var(--bg); color: var(--soft); font: 400 17px/1.6 "Funnel Sans", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased }
+main { width: 100%; max-width: 688px; margin: 0 auto; padding: 48px 24px }
+h1 { color: var(--ink); font-size: 34px; font-weight: 500; line-height: 1.15; letter-spacing: -.015em }
+.role { margin-top: 6px; color: var(--muted) }
+.lead { margin: 24px 0 40px; max-width: 52ch }
+a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--line) } a:hover { text-decoration-color: currentColor }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px }
+.row { display: block; padding: 18px 0; border-top: 1px solid var(--line); text-decoration: none }
+.row b { display: block; font-size: 19px; font-weight: 500 } .row span { color: var(--soft) } .row:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px }
+.row img { display: block; width: 100%; height: auto; margin-top: 16px; border-radius: 14px; background: #05060f }
+.more { padding-top: 20px; border-top: 1px solid var(--line) }
+.more a { display: inline-block; padding: 8px 0 }
+</style>
 </head>
 <body>
-    <header>
-        <h1>Piopio314</h1>
-        <p>Tworzę innowacyjne rozwiązania i eksperymentuję z nowymi technologiami</p>
-    </header>
-
-    <main>
-        <section class="projects">
-            <div class="project-card">
-                <h2 class="project-title">Wizualizator Fraktali</h2>
-                <p>Interaktywny wizualizator fraktali Mandelbrota i Julii z animacjami w czasie rzeczywistym.</p>
-                <a href="/fractals" class="project-link">Zobacz Demo</a>
-            </div>
-            <div class="project-card">
-                <h2 class="project-title">SPIRO</h2>
-                <p>Interaktywna aplikacja webowa SPIRO stworzona w React z wykorzystaniem Vite.</p>
-                <a href="https://piopio314.github.io/spiro/" class="project-link">Zobacz Demo</a>
-            </div>
-        </section>
-    </main>
+<main>
+  <h1>Piotr Janikowski</h1>
+  <p class="role">Independent software developer, Spain</p>
+  <p class="lead">I build and run software products from start to finish.</p>
+  <a class="row" href="https://cellify.app"><b>Cellify</b><span>An AI agent for Microsoft Excel</span></a>
+  <a class="row" href="skala/"><b>The Scale of the Universe</b><span>An interactive 3D journey from the edge of the Universe to the Planck length</span><img src="assets/skala.webp" width="1180" height="504" alt="The Milky Way seen from outside, with the Magellanic Clouds beside it"></a>
+  <p class="more"><a href="https://piotrjanikowski.com">All work and contact: piotrjanikowski.com</a></p>
+</main>
 </body>
 </html>
