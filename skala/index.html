@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Skala Wszechświata</title>
+<meta name="description" content="Interaktywna podróż 3D od obserwowalnego Wszechświata, przez galaktyki, Ziemię, człowieka i atom, aż do długości Plancka. Ponad sto haseł, atlas, porównywarka rozmiarów, podróże i quiz.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Skala Wszechświata">
+<meta property="og:description" content="Leć od całego widocznego Wszechświata aż do najmniejszej długości, jaką zna fizyka.">
+<meta property="og:image" content="https://piopio314.github.io/skala/podglad.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,GRAD,ROND@6..144,25..151,1..1000,0..100,0..100&display=swap">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body class="wstep">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wstecz" viewBox="0 0 24 24"><path d="M10.5 5.5 4 12l6.5 6.5M4.6 12H20"/></symbol>
+    <symbol id="i-glebiej" viewBox="0 0 24 24"><path d="M12 4v15.4M5.5 13 12 19.5 18.5 13"/></symbol>
+    <symbol id="i-dalej" viewBox="0 0 24 24"><path d="M4 12h15.4M13 5.5l6.5 6.5-6.5 6.5"/></symbol>
+    <symbol id="i-wyzej" viewBox="0 0 24 24"><path d="M12 20V4.6M5.5 11 12 4.5 18.5 11"/></symbol>
+    <symbol id="i-zamknij" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-trasa" viewBox="0 0 24 24"><circle cx="5.6" cy="18.4" r="2.6"/><circle cx="18.4" cy="5.6" r="2.6"/><path d="M8.2 18.4h7.3a3.2 3.2 0 0 0 0-6.4h-7a3.2 3.2 0 0 1 0-6.4h7.3"/></symbol>
+    <symbol id="i-atlas" viewBox="0 0 24 24"><path d="M5 3.5v17"/><path d="M5 5h13M5 10h8.5M5 15h5.5M5 20h2.5"/></symbol>
+    <symbol id="i-rowne" viewBox="0 0 24 24"><circle cx="15" cy="12" r="6.8"/><circle cx="4.9" cy="16.6" r="2.2"/></symbol>
+    <symbol id="i-cisza" viewBox="0 0 24 24"><path d="M4 9.6v4.8h3.4l4.6 3.9V5.7L7.4 9.6zM16 9.6l4.8 4.8M20.8 9.6 16 14.4"/></symbol>
+    <symbol id="i-dzwiek" viewBox="0 0 24 24"><path d="M4 9.6v4.8h3.4l4.6 3.9V5.7L7.4 9.6zM15.4 9.2a4 4 0 0 1 0 5.6M17.9 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>
+    <symbol id="i-graj" viewBox="0 0 24 24"><path d="M8 5.4v13.2L18.6 12z"/></symbol>
+    <symbol id="i-pauza" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+    <symbol id="i-glos" viewBox="0 0 24 24"><path d="M5 10v4M9 6.5v11M13 9v6M17 4.5v15M21 10v4"/></symbol>
+    <symbol id="i-szukaj" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.9 4.9"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </defs>
+</svg>
+
+<canvas id="cv" tabindex="-1" aria-hidden="true"></canvas>
+<div id="etykiety" role="group" aria-label="Miejsca widoczne w kadrze"></div>
+
+<header id="gora">
+  <button id="znak" type="button" aria-label="Skala Wszechświata, wróć na początek"><span>S</span><span>k</span><span>a</span><span>l</span><span>a</span></button>
+  <nav id="narz" class="szklo" aria-label="Narzędzia">
+    <button type="button" id="b-podroze"><svg><use href="#i-trasa"/></svg><span>Podróże</span></button>
+    <button type="button" id="b-atlas"><svg><use href="#i-atlas"/></svg><span>Atlas</span></button>
+    <button type="button" id="b-porownaj"><svg><use href="#i-rowne"/></svg><span>Porównaj</span></button>
+    <button type="button" id="b-lektor" aria-pressed="false" hidden><svg><use href="#i-glos"/></svg><span>Lektor</span></button>
+    <button type="button" id="b-dzwiek" class="ik" aria-pressed="false" aria-label="Dźwięk" title="Dźwięk"><svg><use href="#i-cisza"/></svg></button>
+    <label id="jezyk" class="ik"><span aria-hidden="true">PL</span><select id="b-jezyk" aria-label="Język"></select></label>
+  </nav>
+</header>
+
+<main id="kolumna">
+  <button type="button" id="wroc" hidden><svg><use href="#i-wstecz"/></svg><span></span></button>
+  <section id="miejsce" aria-labelledby="nazwa">
+    <h1 id="nazwa">Obserwowalny Wszechświat</h1>
+    <p id="rozmiar">≈ 93 mld lat świetlnych</p>
+    <p id="lead">Wszystko, co możemy zobaczyć. Dalej światło jeszcze nie zdążyło do nas dotrzeć.</p>
+    <p id="zywo" hidden></p>
+    <div class="rzad" id="akcje">
+      <button type="button" id="wiecej" class="g pelny">Więcej</button>
+      <button type="button" id="dalej" class="g"><svg><use href="#i-glebiej"/></svg><span></span></button>
+    </div>
+    <p id="rada" hidden></p>
+    <div class="rzad" id="zaproszenie" hidden><button type="button" id="z-glos" class="g pelny"><svg><use href="#i-glos"/></svg><span>Leć z lektorem</span></button></div>
+    <div class="rzad" id="wycieczka" hidden>
+      <button type="button" id="w-wstecz" class="g ik" aria-label="Poprzedni przystanek"><svg><use href="#i-wstecz"/></svg></button>
+      <button type="button" id="w-graj" class="g pelny"><svg><use href="#i-pauza"/></svg><span>Zatrzymaj</span></button>
+      <button type="button" id="w-dalej" class="g"><span>Następny</span></button>
+      <button type="button" id="w-koniec" class="g ik" aria-label="Zakończ podróż" title="Zakończ podróż"><svg><use href="#i-zamknij"/></svg></button>
+      <div id="w-postep" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section id="panel" class="szklo" hidden aria-live="off">
+    <div id="tresc" tabindex="-1"></div>
+    <button type="button" id="p-zamknij" class="ik" aria-label="Zamknij" title="Zamknij"><svg><use href="#i-zamknij"/></svg></button>
+  </section>
+  <form id="skocz" class="szklo" autocomplete="off" role="search">
+    <ul id="podp" role="listbox" aria-label="Podpowiedzi" hidden></ul>
+    <svg aria-hidden="true"><use href="#i-szukaj"/></svg>
+    <input id="q" type="text" inputmode="text" enterkeyhint="go" placeholder="Skocz do…" aria-label="Skocz do miejsca albo rozmiaru" aria-autocomplete="list" aria-controls="podp" aria-expanded="false" role="combobox" maxlength="120">
+    <button type="submit" id="q-ok" class="ik pelny" aria-label="Skocz"><svg><use href="#i-dalej"/></svg></button>
+  </form>
+</main>
+
+<aside id="skala" aria-label="Suwak skali">
+  <canvas id="suwak" aria-hidden="true"></canvas>
+  <div id="przystanki"></div>
+  <div id="odczyt"><b id="o-kadr"></b><span id="o-swiatlo"></span><button type="button" id="o-sila"></button></div>
+  <div id="lapa" role="slider" tabindex="0" aria-label="Skala" aria-orientation="vertical" aria-valuemin="-34" aria-valuemax="27" aria-valuenow="27"></div>
+</aside>
+
+<div id="mowi" class="sr" role="status" aria-live="polite"></div>
+
+<dialog id="d-atlas" class="okno szklo" aria-labelledby="t-atlas">
+  <div class="okno-g"><h2 id="t-atlas">Atlas</h2><p id="a-ile"></p><button type="button" class="ik zamknij" aria-label="Zamknij"><svg><use href="#i-zamknij"/></svg></button></div>
+  <div class="szuk"><svg><use href="#i-szukaj"/></svg><input id="a-q" type="search" placeholder="Szukaj w atlasie" aria-label="Szukaj w atlasie"></div>
+  <div class="filtry" role="group" aria-label="Rodzaj hasła" id="a-f"></div>
+  <div class="prz-y" id="a-l"></div>
+</dialog>
+
+<dialog id="d-podroze" class="okno szklo" aria-labelledby="t-podroze">
+  <div class="okno-g"><h2 id="t-podroze">Podróże</h2><button type="button" class="ik zamknij" aria-label="Zamknij"><svg><use href="#i-zamknij"/></svg></button></div>
+  <div class="prz-y" id="p-l"></div>
+</dialog>
+
+<dialog id="d-porownaj" class="okno szklo" aria-labelledby="t-porownaj">
+  <div class="okno-g"><h2 id="t-porownaj">Porównaj</h2><button type="button" class="ik zamknij" aria-label="Zamknij"><svg><use href="#i-zamknij"/></svg></button></div>
+  <div class="prz-y" id="c-l"></div>
+</dialog>
+
+<dialog id="d-dodaj" class="okno wask szklo" aria-labelledby="t-dodaj">
+  <div class="okno-g"><h2 id="t-dodaj">Twoja rzecz na skali</h2><button type="button" class="ik zamknij" aria-label="Zamknij"><svg><use href="#i-zamknij"/></svg></button></div>
+  <div class="prz-y" id="n-l"></div>
+</dialog>
+
+<script src="jezyk.js"></script>
+<script src="jezyk-en.js"></script>
+<script src="jezyk-ca.js"></script>
+<script src="rdzen.js"></script>
+<script src="sceny-kosmos.js"></script>
+<script src="swiat.js"></script>
+<script src="sceny-ziemia.js"></script>
+<script src="sceny-mikro.js"></script>
+<script src="petla.js"></script>
+<script src="tresc.js"></script>
+<script src="interfejs.js"></script>
+<script src="dzwiek.js"></script>
+<script src="skocz.js"></script>
+<script src="lektor.js"></script>
+</body>
+</html>
