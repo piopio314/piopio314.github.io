@@ -2,7 +2,7 @@
 'use strict';
 (() => {
   const UI = SW.ui, { $, mk, st, plain, store, measure } = UI, b = $('#b-lektor'), lead = $('#lead'), au = new Audio(); au.preload = 'auto';
-  let DB = null, on = false, now = null, spans = [], at = '', since = 0, k = 0, done = new Set();
+  let zdn = null, DB = null, on = false, now = null, spans = [], at = '', since = 0, k = 0, done = new Set();
   /* klucz nagrania: wyspa ma cztery wersje, bo strona sama wybiera tę, na którą świeci Słońce */
   const key = id => id === 'wyspa' ? 'wyspa-' + ISL.id : id, BAZA = `glos/${LANG}/`;
   const packs = new Map(), urls = new Map(); let CISZA = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
@@ -10,9 +10,9 @@
   const url = async q => { if (!urls.has(q)) { const [i, o, n] = DB.n[q].p, b = await pack(i); urls.set(q, URL.createObjectURL(new Blob([b.slice(o, o + n)], { type: 'audio/mpeg' }))) } return urls.get(q) };
 
   /* ---------- tekst w rytmie mowy ---------- */
-  function text(q) { const r = DB.n[q], W = r.t.split(' '); lead.replaceChildren(); spans = W.map((w, i) => { const s = mk('span', 'sl', w); lead.append(s, ' '); return s }); k = 0; lead.classList.add('mowi'); $('#zywo').hidden = true; measure() }
+  function text(q) { const r = DB.n[q], W = r.t.split(' '); lead.replaceChildren(); /* zdania są osobno, bo w trybie filmowym na telefonie widać tylko to, które właśnie pada */ let z = null, n = 0; spans = W.map((w, i) => { if (!z || n > 5 && /[.!?:]$/.test(W[i - 1])) { z = mk('span', 'zd'); lead.append(z); n = 0 } n++; const s = mk('span', 'sl', w); z.append(s, ' '); return s }); zdn = spans[0].parentNode; zdn.classList.add('teraz'); k = 0; lead.classList.add('mowi'); $('#zywo').hidden = true; measure() }
   function plainLead() { if (!lead.classList.contains('mowi')) return; lead.classList.remove('mowi'); spans = []; const x = EI[st.id]; if (!st.tour && x) lead.textContent = plain(UI.lead(x)); measure() }
-  function rhythm() { if (!now || !spans.length || au.src !== urls.get(now.q)) return; const c = DB.n[now.q].c, t = au.currentTime + .06; while (k < spans.length && c[k] <= t) spans[k++].classList.add('juz') }
+  function rhythm() { if (!now || !spans.length || au.src !== urls.get(now.q)) return; const c = DB.n[now.q].c, t = au.currentTime + .06; while (k < spans.length && c[k] <= t) { const z = spans[k].parentNode; if (z !== zdn) { zdn.classList.remove('teraz'); z.classList.add('teraz'); zdn = z } spans[k++].classList.add('juz') } }
 
   /* obwiednia głosu: światło w kadrze lekko oddycha razem z lektorem */
   const envs = new Map(); let ox = null;

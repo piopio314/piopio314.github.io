@@ -214,9 +214,18 @@ body.czysto #kolumna, body.czysto #skala, body.czysto #etykiety, body.czysto #go
   .poz, .osie { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr) } .poz { row-gap: 2px } .poz span { grid-column: 1; text-align: left; grid-row: 2 } .poz i { grid-row: 1 / 3; grid-column: 2 } .osie > :last-child { display: none }
   .wynik { font-size: 25px }
 }
+/* telefon: więcej miejsca dla obrazu */
+@media (max-width: 860px) and (min-height: 521px), (max-width: 599px) {
+  #wroc { position: fixed; top: calc(60px + var(--gt)); left: calc(8px + var(--gl)); max-width: 62vw; margin: 0; padding: 6px 12px 6px 8px; font-size: 15px } #wroc span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  #zywo { display: none } #lead { font-size: 16.5px } #miejsce { margin-bottom: 12px }
+  .film #lead.mowi { min-height: 5.6em; font-size: 19px; line-height: 1.4; font-weight: 500 }
+}
+#akcje, #skocz, #zaproszenie, #wroc { animation: wejdz .5s } @keyframes wejdz { from { opacity: 0 } }
+.film #wroc, .film #akcje, .film #rada, .film #zaproszenie, .film #skocz, .film #zywo, .film:not(.tour) #lead:not(.mowi) { display: none !important }
+.film #skala, .film #narz { opacity: 0; pointer-events: none } .film .zd:not(.teraz) { display: none }
 @media (max-width: 460px) { #narz button:first-child span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } .pola { grid-template-columns: 1fr } #znak span:nth-child(1) { font-size: 29px } #znak span:nth-child(2) { font-size: 24px } #znak span:nth-child(3) { font-size: 20px } #znak span:nth-child(4) { font-size: 17px } #znak span:nth-child(5) { font-size: 14px } }
 @media (max-height: 640px) and (min-width: 600px) { #lead { font-size: 17px } #zywo { display: none } }
-@media (max-height: 520px) and (min-width: 600px) { body { --m: 16px; --kol: min(46vw, 420px) } #kolumna { bottom: calc(12px + var(--gb) + var(--kb, 0px)) } #gora { top: calc(8px + var(--gt)); right: calc(10px + var(--gr)) } #narz button { padding: 0 11px } #narz button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } #wroc { position: fixed; top: calc(12px + var(--gt)); left: calc(var(--m) + var(--gl) + 72px); margin: 0 } #miejsce { margin-bottom: 10px } #rozmiar { margin-top: 6px; font-size: 16px } #lead { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 16px; margin-top: 4px } .rzad { margin-top: 10px } #tresc { max-height: calc(100dvh - 150px) } #skala { top: calc(60px + var(--gt)) } .okno, .okno.wask { top: calc(8px + var(--gt)); bottom: calc(8px + var(--gb)); max-height: none } }
+@media (max-height: 520px) and (min-width: 600px) { #zaproszenie { display: none } body { --m: 16px; --kol: min(46vw, 420px) } #kolumna { bottom: calc(12px + var(--gb) + var(--kb, 0px)) } #gora { top: calc(8px + var(--gt)); right: calc(10px + var(--gr)) } #narz button { padding: 0 11px } #narz button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } #wroc { position: fixed; top: calc(12px + var(--gt)); left: calc(var(--m) + var(--gl) + 72px); margin: 0 } #miejsce { margin-bottom: 10px } #rozmiar { margin-top: 6px; font-size: 16px } #lead { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 16px; margin-top: 4px } .rzad { margin-top: 10px } #tresc { max-height: calc(100dvh - 150px) } #skala { top: calc(60px + var(--gt)) } .okno, .okno.wask { top: calc(8px + var(--gt)); bottom: calc(8px + var(--gb)); max-height: none } }
 /* bardzo niskie okno na telefonie, np. otwarta klawiatura: zostaje nazwa i pole pytania */
 @media (max-width: 599px) and (max-height: 480px) { #lead, #zywo, #rada, #skala { display: none } }
 @media (max-width: 599px) and (max-height: 300px) { #akcje, #rozmiar { display: none } }

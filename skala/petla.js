@@ -33,7 +33,7 @@ function layoutView(dt) {
   const k = dt > 0 ? 1 - Math.exp(-dt * 6) : 1; for (const i in view) view[i] = lerp(view[i], insets[i], k); const bar = KINO.bars * cam.h / 2;
   /* w bardzo małym oknie marginesy kurczą się razem, żeby obraz zawsze miał miejsce */
   const fit = (n, a, b) => { const m = Math.min(n * .8, Math.max(110, n * .22)), q = Math.min(1, (n - m) / Math.max(1, a + b)); return [a * q, n - (a + b) * q] };
-  const [l, aw] = fit(cam.w, view.l, view.r), [t, ah] = fit(cam.h, Math.max(view.t, bar), Math.max(view.b, bar)); cam.X0 = l + aw / 2; cam.Y0 = t + ah / 2; cam.W = Math.min(aw, ah) * .94; cam.F = cam.W * cam.D0 * cam.wide; cam.D = cam.D0 * cam.wide * (1 - cam.dolly)
+  const [l, aw] = fit(cam.w, view.l, view.r), [t, ah] = fit(cam.h, Math.max(view.t, bar), Math.max(view.b, bar)); cam.X0 = l + aw / 2; cam.Y0 = t + ah / 2; cam.W = SW.phone && cam.h > cam.w ? Math.min(aw * 1.2, ah * .98) : Math.min(aw, ah) * .94; cam.F = cam.W * cam.D0 * cam.wide; cam.D = cam.D0 * cam.wide * (1 - cam.dolly)
 }
 function render(E) {
   FRAME++; solveCam(); uploadCam(); gl.bindFramebuffer(gl.FRAMEBUFFER, RT.ms.b); gl.viewport(0, 0, RT.w, RT.h); gl.depthMask(true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);

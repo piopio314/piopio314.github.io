@@ -10,7 +10,7 @@ const BALLV = HEAD + `uniform vec4 uC;uniform float uMg;void main(){vec3 cp=-uF.
 if(d<R*1.06){gl_Position=vec4(c,0.,1.);return;}vec3 z=w/d,x=normalize(cross(abs(z.z)<.9?vec3(0.,0.,1.):vec3(1.,0.,0.),z)),y=cross(z,x);float h=R*d/sqrt(d*d-R*R)*1.01;gl_Position=uVP*vec4(uC.xyz+(x*c.x+y*c.y)*h,1.);}`;
 const quad4 = () => { gl.bindVertexArray(emptyVao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) };
 const PTF = FSH + `in vec4 vC;in float vS;void main(){vec2 q=gl_PointCoord*2.-1.;float r=dot(q,q);if(r>1.)discard;float a=vS>3.?exp(-r*3.4)*(1.-r):1.-r*.75;o=vec4(vC.rgb*vC.a*a,0.);}`;
-const PSZ = `void pt(vec3 w,float sz,vec3 col,float al,float mx){gl_Position=uVP*vec4(w,1.);float d=max(gl_Position.w,1e-4);float s=sz*uK.x/d,m=1.35*PX;float k=min(1.,s/m);vS=clamp(s,m,mx*PX);gl_PointSize=vS;float nr=ss(uR.w*2.,.25,d);vC=vec4(col,al*k*k*nr);if(d<uR.w)gl_Position=vec4(3.,3.,3.,1.);}`;
+const PSZ = `void pt(vec3 w,float sz,vec3 col,float al,float mx){gl_Position=uVP*vec4(w,1.);float d=max(gl_Position.w,1e-4);float s=sz*uK.x/d,m=${LOW ? '1.75' : '1.35'}*PX;float k=min(1.,s/m);vS=clamp(s,m,mx*PX);gl_PointSize=vS;float nr=ss(uR.w*2.,.25,d);vC=vec4(col,al*k*k*nr);if(d<uR.w)gl_Position=vec4(3.,3.,3.,1.);}`;
 
 const P_bg = prog('bg', QUADV, FSH + `in vec2 v;uniform vec3 uA,uB;uniform vec2 uS;void main(){vec3 d=ray();float y=v.y+(v.x-.5)*.18;vec3 c=mix(uB,uA,ss(-.1,1.1,y));if(uS.x>.001){float n=fbm(vec3(v*vec2(uV.x/uV.y,1.)*2.2,TIME*.02))-.5;float l=exp(-3.5*dot(v-vec2(.28,.86),v-vec2(.28,.86)));c*=1.+uS.x*(n*.55+l*.34-.1);}o=vec4(c,1.);}`);
 /* linie: odcinki instancjonowane, grubość w pikselach albo w świecie */
